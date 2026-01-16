@@ -1,0 +1,83 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+@import "tailwindcss";
+
+@theme {
+  /* Minimal dark palette — near-black with subtle warmth */
+  --color-bg: #09090b;
+  --color-card: #111113;
+  --color-elevated: #18181b;
+  --color-border: #27272a;
+  --color-border-subtle: #1e1e21;
+
+  /* Text hierarchy */
+  --color-text-primary: #fafafa;
+  --color-text-secondary: #a1a1aa;
+  --color-text-muted: #52525b;
+
+  /* Accents — muted, professional */
+  --color-accent: #3b82f6;
+  --color-profit: #22c55e;
+  --color-loss: #ef4444;
+  --color-warn: #eab308;
+
+  /* Exchange brand colors */
+  --color-ex-binance: #f0b90b;
+  --color-ex-okx: #fff;
+  --color-ex-coinbase: #0052ff;
+  --color-ex-kraken: #7b61ff;
+
+  /* Fonts */
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --default-font-family: var(--font-sans);
+
+  /* Animations */
+  --animate-flash-up: flash-green 0.5s ease-out;
+  --animate-flash-down: flash-red 0.5s ease-out;
+  --animate-fade-in: fadeIn 0.2s ease-out;
+  --animate-pulse-dot: pulse-dot 2s ease-in-out infinite;
+
+  @keyframes flash-green {
+    0% { background-color: rgba(34, 197, 94, 0.15); }
+    100% { background-color: transparent; }
+  }
+
+  @keyframes flash-red {
+    0% { background-color: rgba(239, 68, 68, 0.15); }
+    100% { background-color: transparent; }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+}
+
+/* Base */
+body {
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Minimal scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.06) transparent;
+}
+
+*::-webkit-scrollbar { width: 4px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.06);
+  border-radius: 2px;
+}
+
+/* Flash animation classes */
+.flash-up { animation: flash-green 0.5s ease-out; }
+.flash-down { animation: flash-red 0.5s ease-out; }
